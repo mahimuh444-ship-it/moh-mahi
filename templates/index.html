@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Moh.Mahi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <div class="container">
+            <div class="header-row">
+                <h1>Moh.Mahi</h1>
+                {% if is_owner %}
+                    <a href="{{ url_for('logout') }}" class="small-link">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="small-link">Login</a>
+                {% endif %}
+            </div>
+            <p class="subtitle">Upload file, dapatkan link buat dibagikan ke siapa aja.</p>
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="upload-box">
+                    <input type="file" name="file" required>
+                </div>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+
+        <div class="file-grid">
+            {% for f in files %}
+            <div class="file-card" onclick="toggleActions('{{ f.code }}')">
+                <div class="file-icon">📄</div>
+                <div class="file-name">{{ f.name }}</div>
+                <div class="file-size">{{ f.size }}</div>
+                <div class="file-actions" id="actions-{{ f.code }}">
+                    <a href="{{ url_for('download', code=f.code) }}" class="btn-download" onclick="event.stopPropagation()">Download</a>
+                    {% if is_owner %}
+                    <form action="{{ url_for('delete', code=f.code) }}" method="post" onsubmit="return confirm('Yakin mau hapus file ini?')" onclick="event.stopPropagation()">
+                        <button type="submit" class="btn-delete">Hapus</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <p class="empty-msg">Belum ada file yang diupload.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function toggleActions(code) {
+            const el = document.getElementById('actions-' + code);
+            document.querySelectorAll('.file-actions.show').forEach(function(other) {
+                if (other !== el) other.classList.remove('show');
+            });
+            el.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

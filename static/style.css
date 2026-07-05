@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.page {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.container {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-row {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.small-link {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    font-size: 13px;
+    color: #6366f1;
+    text-decoration: none;
+}
+
+.small-link:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    color: #1e1b4b;
+    font-size: 32px;
+}
+
+p.subtitle {
+    color: #6b7280;
+    margin-bottom: 28px;
+}
+
+.upload-box {
+    border: 2px dashed #c7d2fe;
+    border-radius: 12px;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+    background: #f5f3ff;
+}
+
+input[type="file"] {
+    width: 100%;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+.result-box {
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.result-box a {
+    color: #059669;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.file-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.file-card:hover {
+    transform: translateY(-3px);
+}
+
+.file-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.file-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e1b4b;
+    word-break: break-word;
+    margin-bottom: 4px;
+}
+
+.file-size {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-bottom: 10px;
+}
+
+.file-actions {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.file-actions.show {
+    display: flex;
+}
+
+.btn-download {
+    background: #6366f1;
+    color: white;
+    text-decoration: none;
+    padding: 8px 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-download:hover {
+    background: #4f46e5;
+}
+
+.btn-delete {
+    background: #ef4444;
+    width: 100%;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+}
+
+.empty-msg {
+    color: white;
+    text-align: center;
+    grid-column: 1 / -1;
+}
